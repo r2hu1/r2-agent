@@ -143,3 +143,9 @@ Keep each extracted job lead in a consistent object format before applying or em
    if (/APPLICATIONS CLOSED|position has been filled/i.test(text)) continue;
    ```
 2. On Wellfound, always sort by **Most recent** (`Posted today`, `Posted this week`, `Posted 2 weeks ago`) and skip listings older than 1 month when fresher ones are available.
+
+## 12. Combining `research-jobs.md` with `research-emails.md`
+
+1. When scraping HN *Who is hiring?* comments, extract both `urls` and `emails` in the same pass so you do not have to visit the thread twice.
+2. If a startup lists both a `/careers` URL and a founder email, do both: apply on `/careers` AND send a short cold email referencing the application.
+3. Log the application under `Job Applications` in `TRACK.md` and the cold email under `Cold Emails` in `TRACK.md`.

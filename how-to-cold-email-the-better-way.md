@@ -146,3 +146,9 @@ Replace the placeholders dynamically from the user's resume:
 
 1. Never log an email in `TRACK.md` if `gm.getByRole('button', { name: /Send/i })` threw an error or timed out.
 2. If a batch of 8 emails times out at email 7, check Gmail's `Sent` folder (`https://mail.google.com/mail/u/0/#sent`) in `ardia repl` to verify exactly which emails were dispatched before updating `TRACK.md`.
+
+## 10. Follow Up Rules
+
+1. Do not send automated follow ups in the same session. Wait at least 5 to 7 business days before following up on unanswered cold emails.
+2. Keep follow ups to 2 lines: `Bumping this in case it got buried. Still happy to chat if you're hiring for <Role>.`
+3. Track any replies or interviews in `TRACK.md` by updating `Status` from `Sent` to `Replied` or `Interview`.

@@ -1,5 +1,5 @@
 ---
-name: r2-job-agent
+name: r2-agent
 description: Autonomous job search, founder cold email, and browser automation skill suite using `ardia` CLI.
 ---
 
@@ -29,6 +29,7 @@ This skill orchestrates an end to end job search, startup research, and founder 
 Create two tracking files in the workspace root before starting outreach:
 
 ### `TRACK.md`
+
 ```markdown
 # Job Applications & Cold Emails Tracker
 
@@ -36,18 +37,20 @@ Create two tracking files in the workspace root before starting outreach:
 **Current Count:** 0 Applications | 0 Cold Emails
 
 ## Job Applications
-| # | Company | Role | Source / Link | Status | Date |
-|---|---------|------|---------------|--------|------|
+
+| #   | Company | Role | Source / Link | Status | Date |
+| --- | ------- | ---- | ------------- | ------ | ---- |
 
 ## Cold Emails
-| # | Company | Founder / Contact | Email | Role / Context | Status | Date |
-|---|---------|-------------------|-------|----------------|--------|------|
+
+| #   | Company | Founder / Contact | Email | Role / Context | Status | Date |
+| --- | ------- | ----------------- | ----- | -------------- | ------ | ---- |
 ```
 
 ### `EMAILS.md`
+
 ```markdown
 # Extracted Founder & Hiring Emails
-
 ```
 
 ## 3. Skill Modules
@@ -55,7 +58,7 @@ Create two tracking files in the workspace root before starting outreach:
 Read and follow each module in this directory:
 
 1. [browser-use.md](browser-use.md): Complete `ardia` CLI reference for driving the browser, handling `policy_refused` / `uBO blank` extension tabs, bypassing `window.confirm`, persisting `state` across timeouts, handling file uploads, and closing temporary tabs.
-2. [research-jobs.md](research-jobs.md): Deep research workflow for finding recent, less competitive startup roles across Hacker News *Who is hiring?*, Wellfound, YC Work at a Startup, and direct `/careers` pages.
+2. [research-jobs.md](research-jobs.md): Deep research workflow for finding recent, less competitive startup roles across Hacker News _Who is hiring?_, Wellfound, YC Work at a Startup, and direct `/careers` pages.
 3. [research-emails.md](research-emails.md): Extracting founder and engineering team emails from startup posts and company pages, deduplicating them, and writing them comma separated into `EMAILS.md`.
 4. [how-to-apply.md](how-to-apply.md): Step by step application flows for Wellfound, YC Work at a Startup, Ashby, Greenhouse, Lever, and custom `/careers` forms, plus post submit verification.
 5. [how-to-cold-email-the-better-way.md](how-to-cold-email-the-better-way.md): Rules for writing direct, human, zero AI slop cold emails and sending them in safe batches via Gmail in `ardia repl`.
@@ -64,7 +67,7 @@ Read and follow each module in this directory:
 
 1. **Verify Browser State:** Run `ardia windows` or `ardia browse tab` to confirm Ardia is attached to a normal `https://` tab and not stuck on a `chrome-extension://` page.
 2. **Research Phase:**
-   1. Open Hacker News *Who is hiring?* (`https://news.ycombinator.com/submitted?id=whoishiring`) in `ardia repl`.
+   1. Open Hacker News _Who is hiring?_ (`https://news.ycombinator.com/submitted?id=whoishiring`) in `ardia repl`.
    2. Extract matching startup roles and founder/hiring emails across the latest monthly threads.
    3. Append unique emails to `EMAILS.md` separated by `, `.
    4. Open Wellfound (`https://wellfound.com/jobs`) and `startup.jobs` to build a queue of direct startup applications.
@@ -109,7 +112,7 @@ Read and follow each module in this directory:
 3. `TRACK.md` and `EMAILS.md` created in workspace root.
 4. `ardia browse tab` confirms a normal `https://` tab is active (not `chrome-extension://`).
 5. Target roles and excluded roles confirmed.
-6. First batch of HN *Who is hiring?* leads extracted and saved to `EMAILS.md`.
+6. First batch of HN _Who is hiring?_ leads extracted and saved to `EMAILS.md`.
 7. First batch of 6 to 8 cold emails sent and logged in `TRACK.md`.
 8. First batch of 15 to 20 job applications submitted and logged in `TRACK.md`.
 
@@ -123,8 +126,16 @@ Read and follow each module in this directory:
 ## 10. Example End to End Run Sequence
 
 1. **Turn 1 (Setup):** Locate `resume.pdf`, extract candidate profile, create `TRACK.md` and `EMAILS.md`.
-2. **Turn 2 (Research):** Open HN *Who is hiring?* (`50716606`), extract 25 startup roles + emails, write clean comma separated emails to `EMAILS.md`.
+2. **Turn 2 (Research):** Open HN _Who is hiring?_ (`50716606`), extract 25 startup roles + emails, write clean comma separated emails to `EMAILS.md`.
 3. **Turn 3 (Cold Emails Batch 1):** Open Gmail in `ardia repl --timeout 3m`, send 8 cold emails, log rows 1 to 8 in `TRACK.md`.
 4. **Turn 4 (Applications Batch 1):** Open Wellfound (`https://wellfound.com/jobs`), scroll, collect 25 `/jobs/\d+` links, apply in `ardia repl --timeout 5m`, log confirmed applications in `TRACK.md`.
-5. **Turn 5+ (Repeat):** Alternate between older HN *Who is hiring?* months (for fresh, uncrowded founder emails) and deeper Wellfound / `startup.jobs` / `/careers` pages until the user's target count is reached.
+5. **Turn 5+ (Repeat):** Alternate between older HN _Who is hiring?_ months (for fresh, uncrowded founder emails) and deeper Wellfound / `startup.jobs` / `/careers` pages until the user's target count is reached.
 6. **Final Turn:** Audit `TRACK.md` and `EMAILS.md`, run `ardia repl --close 'await closeTabs()'`, and present the verified summary.
+
+## 11. Universal Adaptation Rules
+
+1. Never hardcode a candidate's name, email, phone, or GitHub URL in any script. Always bind them from the parsed resume object at the start of the session.
+2. Always respect the user's explicit exclusions (e.g. no lead roles, no enterprise consulting, remote only, or specific countries).
+3. If the user asks to stop, pause, or switch platforms mid run, immediately save `TRACK.md` and `EMAILS.md`, close temporary tabs with `closeTabs()`, and report the exact counts.
+4. Keep all browser interactions inside `ardia` CLI unless the user explicitly asks for web search.
+5. Never use generic AI filler in any message sent on the user's behalf.

@@ -135,3 +135,9 @@ ardia browse screenshot --annotate # Capture annotated screenshot for debugging 
 2. **`stale_ref` or `ref_drifted`:** DOM changed after a modal or dropdown opened. Re run `snapshot(p, { interactive: true })` or use semantic locators (`getByRole`, `getByLabel`).
 3. **`disabled` on Submit/Send:** A required form field is empty or a recipient chip in Gmail was not confirmed with `Enter`.
 4. **90s timeout hit:** Reduce batch size to 6 to 8 emails or 15 applications and pass `--timeout 3m` or `--timeout 5m`.
+
+## 14. Performance & Reliability Best Practices
+
+1. **Avoid unnecessary `wait()` calls:** `goto`, `click`, `fill`, and `select` already wait for the page to settle. Only add `wait(1000)` after SPA modal opens or infinite scroll triggers.
+2. **Use `read()` for verification, `evaluate()` for extraction:** `p.read()` is ideal for checking `Applied` or `Profile last updated` text; `p.evaluate()` is fastest for extracting dozens of links or emails in one round trip.
+3. **Always close what you open:** Never leave 20+ background tabs open in the user's Ardia window. Reuse a single tab (`await tab.goto(nextUrl)`) inside loops and call `await closeTabs()` at the end.

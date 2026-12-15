@@ -129,3 +129,14 @@ hiring@taskdesk.dev, contact@talentgroglobal.com, info@serendy.ai, max@kaida.dev
 2. **Do not include markdown formatting inside `EMAILS.md` email strings** (no `<mailto:...>`, no brackets, no quotes).
 3. **Do not scrape emails from job seeker "Who wants to be hired?" threads** (`Ask HN: Who wants to be hired?`). Always verify the thread title is `Ask HN: Who is hiring?`.
 4. **Always cross check `EMAILS.md` against `TRACK.md`** before starting a new Gmail batch so no founder receives duplicate outreach.
+
+## 12. Handling Obfuscated Emails
+
+1. Some founders obfuscate their email in HN posts (e.g. `founder [at] company [dot] com` or `founder(at)company.com`).
+2. Normalize obfuscated patterns before running the email regex:
+   ```js
+   const normalized = text
+     .replace(/\s*\[at\]\s*|\s*\(at\)\s*/gi, '@')
+     .replace(/\s*\[dot\]\s*|\s*\(dot\)\s*/gi, '.');
+   ```
+3. Always verify the normalized email looks valid (`local@domain.tld`) before adding it to `EMAILS.md`.
